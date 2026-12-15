@@ -59,7 +59,12 @@ button{cursor:pointer}
 /* ---------- tab bar ---------- */
 .bar{background:rgba(12,30,44,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 -3px 0 0 rgba(0,0,0,0) inset;position:sticky;top:0;z-index:20}
 .bar-in{max-width:1500px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.tabs{display:flex;gap:4px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap}
+@media (max-width:640px){.tab{padding:13px 9px 11px;font-size:14px}}
+.tl-short{display:none}
+@media (max-width:440px){.tl-long{display:none}.tl-short{display:inline}}
 .tab{border:0;background:none;padding:13px 14px 11px;font:600 15px var(--head);color:var(--soft);border-bottom:3px solid transparent}
 .tab[aria-selected="true"]{color:var(--deep);border-image:var(--neon) 1;border-bottom-style:solid}
 .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);padding:6px 0}
@@ -196,6 +201,62 @@ dialog::backdrop{background:rgba(4,16,14,.72)}
 .steps b{color:var(--deep)}
 @media (max-width:640px){#install{left:12px;right:12px;bottom:12px;justify-content:space-between}}
 @media (display-mode: standalone){#install{display:none!important}}
+/* ---------- confirm checks ---------- */
+.arow{display:flex;gap:6px;align-items:center}
+.arow select{flex:1;min-width:0}
+.chk{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--soft);display:grid;place-items:center;padding:0;transition:background .2s,border-color .2s,color .2s}
+.chk:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+.chk:disabled{opacity:.35;cursor:not-allowed}
+.chk.on{background:#2FB566;border-color:#2FB566;color:#fff;box-shadow:0 0 12px rgba(79,203,132,.55)}
+.chk.big{width:38px;height:38px}
+.sh.conf{border-color:#2FB566;box-shadow:inset 3px 0 0 #2FB566}
+.sh.conf select:disabled{opacity:1;cursor:default;-webkit-appearance:none;appearance:none}
+.sh.conf .aide:disabled{background-image:none}
+.confline{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--deep)}
+.sums{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.conf-sum{color:var(--deep)}
+
+/* ---------- availability ---------- */
+.av-hint{margin:-4px 0 12px}
+.avgrid{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.avrow{display:grid;grid-template-columns:120px repeat(var(--avdays,6),minmax(128px,1fr)) minmax(150px,1.2fr) auto 50px;gap:8px;align-items:start;padding:10px 12px;border-top:1px solid var(--line)}
+.avrow:first-child{border-top:0}
+.avhead{background:var(--mist);font:600 13px var(--head);color:var(--soft);align-items:center;position:sticky;top:0}
+.avhead span{font-weight:500}
+.avrow.locked{background:color-mix(in srgb,#2FB566 9%,var(--paper))}
+.avname b{display:block;font-size:15px}
+.avname small{display:block;color:var(--deep);font-size:12px;font-weight:600;margin-top:2px}
+.avday{display:grid;gap:4px;justify-items:start}
+.avdl{display:none;font-size:12.5px;font-weight:700;color:var(--soft)}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 18px;gap:3px;align-items:center;width:100%}
+.rg select{-webkit-appearance:none;appearance:none;border:1px solid var(--line);border-radius:8px;background:var(--mist);padding:5px 2px;font-size:12.5px;font-weight:600;text-align:center;text-align-last:center;min-width:0;cursor:pointer}
+.rg select:hover:not(:disabled){border-color:var(--green)}
+.rg select:disabled{cursor:default;opacity:1;background:transparent;border-color:transparent}
+.rg .to{color:var(--soft);font-size:12px}
+.rgtxt{font-weight:700;font-size:13.5px;padding:4px 0}
+.rgtxt.off{color:var(--soft);font-weight:500}
+.rgx{border:0;background:none;color:var(--soft);font-size:16px;line-height:1;padding:0;border-radius:4px}
+.rgx:hover{color:var(--gap)}
+.rgadd{border:1.5px dashed var(--line);background:none;color:var(--deepteal);border-radius:8px;width:30px;height:24px;font-weight:800;font-size:16px;line-height:1;padding:0}
+.rgadd:hover{border-color:var(--green);color:var(--deep)}
+.avcom input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--mist);min-width:0}
+.avcom input:disabled{background:transparent;border-color:transparent;padding-left:0;opacity:1}
+.btn.small{padding:6px 11px;font-size:13px;white-space:nowrap}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.avok{display:flex;justify-content:center}
+@media (max-width:1180px){
+  .avhead{display:none}
+  .avrow{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:14px}
+  .avname{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}
+  .avname b{display:inline;font-size:17px}
+  .avdl{display:block}
+  .avday{background:var(--mist);border-radius:10px;padding:8px}
+  .rg select{background:var(--paper)}
+  .avcom{grid-column:1/-1}
+  .avcopy{grid-column:1/-2}
+  .avok{grid-column:-2/-1;justify-content:flex-end}
+}
+
 /* ---------- downloads ---------- */
 .dlsec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--mist)}
 .dlsec h3{margin:0 0 4px;font:600 16px var(--head)}
@@ -257,8 +318,9 @@ dialog::backdrop{background:rgba(4,16,14,.72)}
   <div class="bar-in">
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="schedule">Schedule</button>
+      <button class="tab" role="tab" data-tab="avail">Availability</button>
       <button class="tab" role="tab" data-tab="team">Team</button>
-      <button class="tab" role="tab" data-tab="log">Activity log</button>
+      <button class="tab" role="tab" data-tab="log"><span class="tl-long">Activity log</span><span class="tl-short">Log</span></button>
     </div>
     <div class="who">
       <span id="live" class="live"><i></i><span></span></span>
@@ -355,6 +417,9 @@ function supabaseBackend(url,key){
     insert: (t,rows)=>sb.from(t).insert(rows).then(chk),
     update: (t,id,patch)=>sb.from(t).update(patch).eq("id",id).then(chk),
     remove: (t,id)=>sb.from(t).delete().eq("id",id).then(chk),
+    avail: (w)=>sb.from("availability").select("*").eq("week_start",w).then(chk),
+    availFor: (mid,w)=>sb.from("availability").select("*").eq("member_id",mid).eq("week_start",w).maybeSingle().then(chk),
+    upsertAvail: (row)=>sb.from("availability").upsert(row,{onConflict:"member_id,week_start"}).select().then(chk).then((d)=>d&&d[0]),
     subscribe(onEvent,onStatus){
       if(channel) sb.removeChannel(channel);
       channel = sb.channel("aide-shifts-live");
@@ -362,6 +427,9 @@ function supabaseBackend(url,key){
         channel.on("postgres_changes",{event:"*",schema:"public",table:t},(p)=>onEvent(t,p.eventType,p.new,p.old));
       });
       channel.subscribe((status)=>onStatus(status));
+      const ach = sb.channel("aide-shifts-availability");
+      ach.on("postgres_changes",{event:"*",schema:"public",table:"availability"},(p)=>onEvent("availability",p.eventType,p.new,p.old));
+      ach.subscribe(()=>{});
     }
   };
 }
@@ -377,6 +445,7 @@ function demoBackend(){
     db.shifts = templateRows(wk, db.team, "Setup");
     db.activity_log.push({id:uid(),at:new Date().toISOString(),actor:"Setup",action:"setup",summary:"Loaded the team and the week of "+fmtD(wk,{month:"short",day:"numeric"})+" from shift-schedule.html",shift_date:wk});
   }
+  if(!db.availability) db.availability=[];
   const save = ()=>store.set(KEY,JSON.stringify(db));
   save();
   const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("ivy-aide-shifts") : null;
@@ -398,6 +467,15 @@ function demoBackend(){
     insert: async(t,rows)=>{ rows.forEach((r)=>{ const c=copy(r); applyDb(t,"INSERT",c); emit(t,"INSERT",copy(c),null); }); save(); },
     update: async(t,id,patch)=>{ const r=db[t].find((x)=>x.id===id); if(!r) throw new Error("That item no longer exists."); const old=copy(r); Object.assign(r,patch); save(); emit(t,"UPDATE",copy(r),old); },
     remove: async(t,id)=>{ db[t]=db[t].filter((x)=>x.id!==id); save(); emit(t,"DELETE",null,{id}); },
+    avail: async(w)=>copy(db.availability.filter((r)=>r.week_start===w)),
+    availFor: async(mid,w)=>{ const r=db.availability.find((x)=>x.member_id===mid&&x.week_start===w); return r?copy(r):null; },
+    upsertAvail: async(row)=>{
+      const ex=db.availability.find((x)=>x.member_id===row.member_id&&x.week_start===row.week_start);
+      let out, type="INSERT", old=null;
+      if(ex){ old=copy(ex); Object.assign(ex,row,{id:ex.id}); out=copy(ex); type="UPDATE"; }
+      else { out=copy(Object.assign({id:uid()},row)); db.availability.push(out); }
+      save(); emit("availability",type,copy(out),old); return copy(out);
+    },
     subscribe(onEvent,onStatus){ listener=onEvent; onStatus("DEMO"); }
   };
 }
@@ -416,7 +494,7 @@ const api = LIVE ? supabaseBackend(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : de
 
 /* ---------- state ---------- */
 const S = {
-  team:[], shifts:[], log:[],
+  team:[], shifts:[], log:[], avail:[], availOk:true,
   week: defaultWeek(),
   tab: "schedule",
   me: store.get("ivy_aide_shifts_me") || "",
@@ -445,6 +523,10 @@ function applyEvent(t,type,nw,old){
     else if(inWeek(nw.shift_date)){ const prev=S.shifts.find((r)=>r.id===nw.id); upsert(S.shifts,nw); if(!prev||prev.updated_at!==nw.updated_at) pulse(nw.id); }
     else S.shifts=S.shifts.filter((r)=>r.id!==nw.id);
   }
+  else if(t==="availability"){
+    if(type==="DELETE") S.avail=S.avail.filter((r)=>r.id!==old.id);
+    else if(nw.week_start===S.week){ S.avail=S.avail.filter((r)=>r.id===nw.id||r.member_id!==nw.member_id); upsert(S.avail,nw); }
+  }
   else if(t==="activity_log" && type==="INSERT"){
     if(!S.log.some((r)=>r.id===nw.id)){ S.log.unshift(nw); S.newLog.add(nw.id); setTimeout(()=>S.newLog.delete(nw.id),2500); }
   }
@@ -457,12 +539,18 @@ async function loadAll(){
     const [team,shifts,log] = await Promise.all([api.team(), api.shifts(S.week,weekEnd()), api.log()]);
     S.team=team; S.shifts=shifts; S.log=log; S.loaded=true;
   }catch(e){ console.error(e); toast("Couldn't load the schedule. "+(e.message||"Check your connection.")); }
+  await loadAvail();
   render();
   if(!S.me || !S.team.some((p)=>p.name===S.me)) openWho();
 }
 async function loadWeek(){
   try{ S.shifts = await api.shifts(S.week,weekEnd()); }catch(e){ toast("Couldn't load that week."); }
+  await loadAvail();
   render();
+}
+async function loadAvail(){
+  try{ S.avail = await api.avail(S.week); S.availOk=true; }
+  catch(e){ console.error(e); S.avail=[]; S.availOk=false; }
 }
 
 /* ---------- writing changes (with the activity log) ---------- */
@@ -479,6 +567,7 @@ function setAide(id, aideId){
   const s=S.shifts.find((x)=>x.id===id); if(!s) return;
   const was=s.aide_id?nameOf(s.aide_id):null, now=aideId?nameOf(aideId):null;
   if((s.aide_id||null)===(aideId||null)) return;
+  if(s.confirmed){ toast("That shift is confirmed. Tap the check to unlock it first."); render(); return; }
   const patch=Object.assign({aide_id:aideId||null},stamp());
   applyEvent("shifts","UPDATE",Object.assign({},s,patch));
   guard(async()=>{
@@ -486,8 +575,20 @@ function setAide(id, aideId){
     await logIt("assign", now ? `Assigned ${now} to ${shiftDesc(s)}${was?` (was ${was})`:" (was open)"}` : `Marked ${shiftDesc(s)} as open (was ${was})`, s.shift_date, {shift:id,from:was,to:now});
   });
 }
+function setConfirmed(id, on){
+  const s=S.shifts.find((x)=>x.id===id); if(!s) return;
+  if(on && !s.aide_id){ toast("Choose an aide before confirming this shift."); return; }
+  if(!on && !confirm(`Unlock ${nameOf(s.aide_id)}'s shift on ${shiftDesc(s)} so it can be changed?`)) return;
+  const patch=Object.assign({confirmed:on, confirmed_by:on?(S.me||"Unknown"):null, confirmed_at:on?new Date().toISOString():null},stamp());
+  applyEvent("shifts","UPDATE",Object.assign({},s,patch));
+  guard(async()=>{
+    await api.update("shifts",id,patch);
+    await logIt(on?"confirm":"unconfirm", on?`Confirmed ${nameOf(s.aide_id)}'s shift on ${shiftDesc(s)}`:`Unlocked ${nameOf(s.aide_id)}'s shift on ${shiftDesc(s)}`, s.shift_date, {shift:id});
+  });
+}
 function setTime(id, field, value){
   const s=S.shifts.find((x)=>x.id===id); if(!s) return;
+  if(s.confirmed){ toast("That shift is confirmed. Tap the check to unlock it first."); render(); return; }
   const next=Object.assign({},s,{[field]:value});
   if(next.end_time<=next.start_time){ toast("The end time has to be after the start time."); render(); return; }
   const before=shiftDesc(s);
@@ -511,6 +612,7 @@ function addShift(date){
 }
 function deleteShift(id){
   const s=S.shifts.find((x)=>x.id===id); if(!s) return;
+  if(s.confirmed){ toast("That shift is confirmed. Tap the check to unlock it first."); return; }
   if(s.aide_id && !confirm(`Remove ${nameOf(s.aide_id)}'s shift on ${shiftDesc(s)}?`)) return;
   applyEvent("shifts","DELETE",null,{id});
   guard(async()=>{ await api.remove("shifts",id); await logIt("remove",`Removed ${s.aide_id?nameOf(s.aide_id)+"'s":"an open"} shift on ${shiftDesc(s)}`,s.shift_date,{shift:id}); });
@@ -577,19 +679,22 @@ function shiftCard(s){
   const cur=person(s.aide_id);
   const extra = cur && (cur.active===false || cur.role!=="Aide") ? `<option value="${cur.id}" selected>${esc(cur.name)}</option>` : "";
   const opt=(a)=>`<option value="${a.id}"${a.id===s.aide_id?" selected":""}>${esc(a.name)}</option>`;
-  return `<div class="sh${open?" isopen":""}${cl.length?" clash":""}${S.flashShift.has(s.id)?" flash":""}" data-sid="${s.id}">
+  const ok=!!s.confirmed, dis=ok?" disabled":"";
+  return `<div class="sh${open?" isopen":""}${cl.length?" clash":""}${ok?" conf":""}${S.flashShift.has(s.id)?" flash":""}" data-sid="${s.id}">
     <label class="sr" for="a-${s.id}">Aide for ${esc(shiftDesc(s))}</label>
-    <select class="aide" id="a-${s.id}" data-k="a-${s.id}" data-f="aide">
+    <div class="arow"><select class="aide" id="a-${s.id}" data-k="a-${s.id}" data-f="aide"${dis}>
       <option value=""${open?" selected":""}>Open shift</option>${extra}
       <optgroup label="Available (${free.length})">${free.map(opt).join("")}</optgroup>
       ${busy.length?`<optgroup label="Already working then">${busy.map(([a,o])=>`<option value="${a.id}"${a.id===s.aide_id?" selected":""}>${esc(a.name)} (${t12(o.start_time)}–${t12(o.end_time)})</option>`).join("")}</optgroup>`:""}
     </select>
+    <button class="chk${ok?" on":""}" data-act="shconf" aria-pressed="${ok}" aria-label="${ok?"Confirmed. Tap to unlock":"Confirm this shift"}" title="${ok?"Confirmed by "+esc(s.confirmed_by||"")+". Tap to unlock.":open?"Choose an aide, then confirm":"Confirm this shift"}"${open&&!ok?" disabled":""}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="trow">
-      <select data-k="s-${s.id}" data-f="start_time" aria-label="Start time">${timeOpts(s.start_time)}</select>
+      <select data-k="s-${s.id}" data-f="start_time" aria-label="Start time"${dis}>${timeOpts(s.start_time)}</select>
       <span class="to" aria-hidden="true">–</span>
-      <select data-k="e-${s.id}" data-f="end_time" aria-label="End time">${timeOpts(s.end_time)}</select>
-      <button class="x" data-act="del" aria-label="Remove this shift" title="Remove shift">&times;</button>
+      <select data-k="e-${s.id}" data-f="end_time" aria-label="End time"${dis}>${timeOpts(s.end_time)}</select>
+      ${ok?'<span class="x" aria-hidden="true"></span>':'<button class="x" data-act="del" aria-label="Remove this shift" title="Remove shift">&times;</button>'}
     </div>
+    ${ok?`<p class="confline">Confirmed${s.confirmed_by?" by "+esc(s.confirmed_by):""}</p>`:""}
     ${cl.length?`<p class="warnline">${esc(nameOf(s.aide_id))} is also on ${cl.map((o)=>t12(o.start_time)+"–"+t12(o.end_time)).join(", ")}</p>`:""}
   </div>`;
 }
@@ -600,7 +705,9 @@ function renderSchedule(){
   const sum = !S.shifts.length ? "" :
     openN||gapH ? `<span class="sum warn">${openN?`${openN} open shift${openN===1?"":"s"} to fill`:""}${openN&&gapH?", ":""}${gapH?`${fmtH(gapH)} with no shift`:""}</span>`
                 : `<span class="sum good">Every clinic hour has an aide this week</span>`;
-  let h=`<div class="toolbar">${sum||"<span></span>"}<div class="acts">
+  const asg=S.shifts.filter((s)=>s.aide_id), confN=asg.filter((s)=>s.confirmed).length;
+  const confTxt = asg.length ? `<span class="sum conf-sum">${confN} of ${asg.length} shifts confirmed</span>` : "";
+  let h=`<div class="toolbar"><div class="sums">${sum||""}${confTxt}</div><div class="acts">
       <button class="btn primary" data-act="download">&#8595; Download</button>${S.shifts.length?`<button class="btn" data-act="copy">Copy last week</button><button class="btn" data-act="clear">Clear week</button>`:""}
     </div></div>`;
   if(S.loaded && !S.shifts.length){
@@ -669,10 +776,108 @@ function renderLog(){
   });
   return h+`</section>`;
 }
+/* ---------- availability ---------- */
+const availOf = (mid)=>S.avail.find((r)=>r.member_id===mid) || null;
+const rangesTxt = (rs)=>rs&&rs.length ? rs.map((r)=>t12(r[0])+"–"+t12(r[1])).join(", ") : "not available";
+const avOpts = (sel)=>`<option value=""${sel?"":" selected"}>—</option>`+TIMES.map((x)=>`<option value="${x}"${x===sel?" selected":""}>${tShort(x)}</option>`).join("");
+function renderAvail(){
+  const list=aides(), days=weekDates();
+  if(!S.availOk) return `<section class="panel"><h2>Availability</h2><p class="hint">The availability table isn't set up in the database yet. In Supabase, open <b>SQL Editor</b>, run <b>availability-update.sql</b> once, then refresh this page.</p></section>`;
+  const done=list.filter((a)=>{ const r=availOf(a.id); return r&&r.confirmed; }).length;
+  let h=`<div class="toolbar"><div class="sums"><span class="sum ${done===list.length&&list.length?"good":""}">${done} of ${list.length} aides confirmed for the week of ${fmtD(S.week,{month:"short",day:"numeric"})}</span></div></div>
+  <p class="hint av-hint">Set each aide's available hours. Use <b>+</b> to add another time window in the same day. The green check locks the row in once it's confirmed; tap it again to make changes.</p>
+  <div class="avgrid" style="--avdays:${days.length}" role="table" aria-label="Availability for the week of ${fmtD(S.week,{month:"long",day:"numeric"})}">
+    <div class="avrow avhead" role="row"><div role="columnheader">Aide</div>${days.map((d)=>`<div role="columnheader">${fmtD(d,{weekday:"short"})} <span>${fmtD(d,{month:"numeric",day:"numeric"})}</span></div>`).join("")}<div role="columnheader">Comments</div><div role="columnheader"><span class="sr">Copy</span></div><div role="columnheader"><span class="sr">Confirm</span></div></div>`;
+  if(!list.length) h+=`<p class="hint" style="padding:14px">No aides yet. Add them on the Team tab.</p>`;
+  list.forEach((a)=>{
+    const r=availOf(a.id)||{}, lk=!!r.confirmed, dis=lk?" disabled":"", D=r.days||{};
+    h+=`<div class="avrow${lk?" locked":""}" role="row" data-mid="${a.id}">
+      <div class="avname" role="cell"><b>${esc(a.name)}</b>${lk?`<small>Confirmed${r.confirmed_by?" by "+esc(r.confirmed_by):""}</small>`:r.updated_by?`<small>Updated by ${esc(r.updated_by)}</small>`:""}</div>`;
+    days.forEach((d)=>{
+      const n=dow(d), rs=(D[n]||[]).slice(); const shown=rs.length?rs:[["",""]];
+      h+=`<div class="avday" role="cell" data-day="${n}"><span class="avdl">${fmtD(d,{weekday:"short",month:"numeric",day:"numeric"})}</span>
+        ${lk ? (rs.length ? rs.map((g)=>`<span class="rgtxt">${t12(g[0])}–${t12(g[1])}</span>`).join("") : `<span class="rgtxt off">Not available</span>`) : shown.map((g,i)=>`<div class="rg" data-i="${i}"><select data-f="avs" data-k="avs-${a.id}-${n}-${i}" aria-label="${esc(a.name)} ${fmtD(d,{weekday:"long"})} window ${i+1} from"${dis}>${avOpts(g[0])}</select><span class="to" aria-hidden="true">–</span><select data-f="ave" data-k="ave-${a.id}-${n}-${i}" aria-label="${esc(a.name)} ${fmtD(d,{weekday:"long"})} window ${i+1} until"${dis}>${avOpts(g[1])}</select>${i>0&&!lk?`<button class="rgx" data-act="avdel" aria-label="Remove this time window">&times;</button>`:""}</div>`).join("")}
+        ${!lk&&rs.length?`<button class="rgadd" data-act="avadd" aria-label="Add another time window for ${esc(a.name)} on ${fmtD(d,{weekday:"long"})}" title="Add another time window">+</button>`:""}
+      </div>`;
+    });
+    h+=`<div class="avcom" role="cell"><input data-f="avc" data-k="avc-${a.id}" maxlength="300" placeholder="Comments" aria-label="Comments for ${esc(a.name)}" value="${esc(r.comment||"")}"${dis}></div>
+      <div class="avcopy" role="cell"><button class="btn small" data-act="avcopy"${dis} title="Copy ${esc(a.name)}'s times from the week before">Copy last week</button></div>
+      <div class="avok" role="cell"><button class="chk big${lk?" on":""}" data-act="avlock" aria-pressed="${lk}" aria-label="${lk?`${esc(a.name)}'s availability is confirmed. Tap to unlock`:`Confirm ${esc(a.name)}'s availability`}" title="${lk?"Confirmed. Tap to unlock":"Confirm and lock"}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>`;
+  });
+  return h+`</div>`;
+}
+async function saveAvail(mid, patch, summary){
+  const a=person(mid); if(!a) return;
+  const cur=availOf(mid);
+  const row=Object.assign({member_id:mid,week_start:S.week,days:(cur&&cur.days)||{},comment:(cur&&cur.comment)||"",confirmed:!!(cur&&cur.confirmed)},cur?{id:cur.id}:{},patch,stamp());
+  const optimistic=Object.assign({id:cur?cur.id:"tmp-"+mid},row);
+  applyEvent("availability",cur?"UPDATE":"INSERT",optimistic);
+  guard(async()=>{
+    let saved;
+    if(cur && !String(cur.id).startsWith("tmp-")){ const pt=Object.assign({},patch,stamp()); await api.update("availability",cur.id,pt); saved=Object.assign({},cur,pt); }
+    else { const ins=Object.assign({},row); delete ins.id; saved=await api.upsertAvail(ins); }
+    if(saved){ S.avail=S.avail.filter((r)=>r.member_id!==mid); upsert(S.avail,saved); render(); }
+    await logIt("availability",summary,S.week,{member:mid});
+  });
+}
+function availEdit(mid, n, i, field, value){
+  const a=person(mid), cur=availOf(mid);
+  if(cur&&cur.confirmed){ toast(`${a.name}'s availability is confirmed. Tap the check to unlock it first.`); render(); return; }
+  const days=JSON.parse(JSON.stringify((cur&&cur.days)||{})), rs=days[n]||[];
+  let g=rs[i]?rs[i].slice():["",""];
+  const h=HOURS[n]||["07:00","19:00"];
+  if(field==="avs"){ g[0]=value; if(value && (!g[1]||g[1]<=value)) g[1]=hhmm(Math.min(mins(value)+4*60, Math.max(mins(h[1]),mins(value)+30), 21*60)); }
+  else { g[1]=value; if(value && (!g[0]||g[0]>=value)) g[0]=hhmm(Math.max(mins(value)-4*60, 6*60)); }
+  if(!g[0]||!g[1]) rs.splice(i,1); else if(g[1]<=g[0]){ toast("The end time has to be after the start time."); render(); return; } else rs[i]=g;
+  rs.sort((x,y)=>x[0].localeCompare(y[0]));
+  if(rs.length) days[n]=rs; else delete days[n];
+  if(JSON.stringify(days)===JSON.stringify((cur&&cur.days)||{})){ render(); return; }
+  const dname=fmtD(addDays(S.week,n-1),{weekday:"short",month:"short",day:"numeric"});
+  saveAvail(mid,{days},`Set ${a.name}'s availability for ${dname} to ${rangesTxt(rs)}`);
+}
+function availAdd(mid,n){
+  const a=person(mid), cur=availOf(mid); if(!cur||cur.confirmed) return;
+  const days=JSON.parse(JSON.stringify(cur.days||{})), rs=days[n]||[];
+  const last=rs[rs.length-1]; const st=last?mins(last[1])+60:mins((HOURS[n]||["08:00"])[0]);
+  if(st+30>21*60){ toast("There's no time left after the last window that day."); return; }
+  rs.push([hhmm(st),hhmm(Math.min(st+4*60,21*60))]); days[n]=rs;
+  const dname=fmtD(addDays(S.week,n-1),{weekday:"short",month:"short",day:"numeric"});
+  saveAvail(mid,{days},`Set ${a.name}'s availability for ${dname} to ${rangesTxt(rs)}`);
+}
+function availDel(mid,n,i){
+  const a=person(mid), cur=availOf(mid); if(!cur||cur.confirmed) return;
+  const days=JSON.parse(JSON.stringify(cur.days||{})), rs=days[n]||[]; rs.splice(i,1);
+  if(rs.length) days[n]=rs; else delete days[n];
+  const dname=fmtD(addDays(S.week,n-1),{weekday:"short",month:"short",day:"numeric"});
+  saveAvail(mid,{days},`Set ${a.name}'s availability for ${dname} to ${rangesTxt(rs)}`);
+}
+function availComment(mid,value){
+  const a=person(mid), cur=availOf(mid); value=value.trim();
+  if(((cur&&cur.comment)||"")===value) return;
+  if(cur&&cur.confirmed){ toast(`${a.name}'s availability is confirmed. Tap the check to unlock it first.`); render(); return; }
+  saveAvail(mid,{comment:value}, value?`Updated ${a.name}'s availability comment: "${value.length>80?value.slice(0,80)+"…":value}"`:`Cleared ${a.name}'s availability comment`);
+}
+async function availCopy(mid){
+  const a=person(mid), cur=availOf(mid);
+  if(cur&&cur.confirmed) return;
+  const prevW=addDays(S.week,-7); let prev=null;
+  try{ prev=await api.availFor(mid,prevW); }catch(e){ toast("Couldn't read last week's availability."); return; }
+  if(!prev||!prev.days||!Object.keys(prev.days).length){ toast(`${a.name} has no availability saved for the week of ${fmtD(prevW,{month:"short",day:"numeric"})}.`); return; }
+  if(cur&&cur.days&&Object.keys(cur.days).length&&!confirm(`Replace ${a.name}'s times this week with last week's?`)) return;
+  saveAvail(mid,{days:prev.days},`Copied ${a.name}'s availability from the week of ${fmtD(prevW,{month:"short",day:"numeric"})}`);
+}
+function availLock(mid){
+  const a=person(mid), cur=availOf(mid), on=!(cur&&cur.confirmed);
+  if(!on && !confirm(`Unlock ${a.name}'s availability so it can be edited?`)) return;
+  saveAvail(mid,{confirmed:on,confirmed_by:on?(S.me||"Unknown"):null,confirmed_at:on?new Date().toISOString():null},
+    on?`Confirmed ${a.name}'s availability for the week of ${fmtD(S.week,{month:"short",day:"numeric"})}`:`Unlocked ${a.name}'s availability for the week of ${fmtD(S.week,{month:"short",day:"numeric"})}`);
+}
+
 function render(){
   $("#range").innerHTML=`${fmtD(S.week,{month:"short",day:"numeric"})} – ${fmtD(weekDates().slice(-1)[0],{month:"short",day:"numeric"})}<span class="yr">, ${fmtD(S.week,{year:"numeric"})}</span>`;
   document.querySelectorAll(".tab").forEach((t)=>t.setAttribute("aria-selected",String(t.dataset.tab===S.tab)));
-  document.querySelector(".weeknav").style.visibility = S.tab==="schedule" ? "visible" : "hidden";
+  document.querySelector(".weeknav").style.visibility = (S.tab==="schedule"||S.tab==="avail") ? "visible" : "hidden";
   const live=$("#live"), st=S.status;
   live.className="live "+(st==="SUBSCRIBED"?"on":st==="DEMO"?"demo":st==="CONNECTING"?"":"off");
   live.lastElementChild.innerHTML = st==="SUBSCRIBED"?"Live":st==="DEMO"?"Demo mode<span class=\"long\"> (this device only)</span>":st==="CONNECTING"?"Connecting":"Reconnecting";
@@ -680,7 +885,7 @@ function render(){
   $("#mewrap").innerHTML = S.me ? `You're <b>${esc(S.me)}</b> <button class="linkbtn" id="switchMe">Switch</button>` : `<button class="linkbtn" id="switchMe">Choose who you are</button>`;
   const f=document.activeElement, fk=f&&f.dataset?f.dataset.k:null;
   if(fk && f.tagName==="INPUT") return; // don't redraw under someone typing a name
-  $("#main").innerHTML = S.tab==="schedule" ? renderSchedule() : S.tab==="team" ? renderTeam() : renderLog();
+  $("#main").innerHTML = S.tab==="schedule" ? renderSchedule() : S.tab==="avail" ? renderAvail() : S.tab==="team" ? renderTeam() : renderLog();
   if(fk){ const el=document.querySelector(`[data-k="${fk}"]`); if(el) el.focus(); }
 }
 
@@ -743,9 +948,9 @@ async function downloadHours(){
     people.forEach((p)=>row(p.name,...weeks.map((w)=>r1((byWeek[p.id]||{})[w]||0)),r1(grand[p.id]||0),r1((grand[p.id]||0)/n)));
   }
   L.push(""); row("Shift detail");
-  row("Date","Day","Aide","Start","End","Hours");
+  row("Date","Day","Aide","Start","End","Hours","Confirmed","Confirmed by");
   rows.slice().sort((a,b)=>a.shift_date.localeCompare(b.shift_date)||sortShifts(a,b)).forEach((s)=>
-    row(md(s.shift_date),fmtD(s.shift_date,{weekday:"long"}),s.aide_id?nameOf(s.aide_id):"OPEN",t12long(s.start_time),t12long(s.end_time),r1(hrs(s))));
+    row(md(s.shift_date),fmtD(s.shift_date,{weekday:"long"}),s.aide_id?nameOf(s.aide_id):"OPEN",t12long(s.start_time),t12long(s.end_time),r1(hrs(s)),s.confirmed?"Yes":"No",s.confirmed_by||""));
   const fname=`aide-hours_${start}${n>1?"_to_"+addDays(end,-1):""}.csv`;
   saveFile(fname,"\ufeff"+L.join("\r\n"),"text/csv;charset=utf-8");
   toast("Hours report downloaded");
@@ -753,7 +958,7 @@ async function downloadHours(){
 function printWeek(){
   const days=weekDates(), list=(d)=>S.shifts.filter((s)=>s.shift_date===d).sort(sortShifts);
   const ppl=aides().concat(S.team.filter((p)=>!aides().includes(p)&&S.shifts.some((s)=>s.aide_id===p.id)));
-  const cell=(d)=>list(d).map((s)=>s.aide_id?`<div><b>${esc(nameOf(s.aide_id))}</b> ${t12(s.start_time)}–${t12(s.end_time)}</div>`:`<div class="po">OPEN ${t12(s.start_time)}–${t12(s.end_time)}</div>`).join("")||"<div>—</div>";
+  const cell=(d)=>list(d).map((s)=>s.aide_id?`<div><b>${esc(nameOf(s.aide_id))}</b> ${t12(s.start_time)}–${t12(s.end_time)}${s.confirmed?" ✓":""}</div>`:`<div class="po">OPEN ${t12(s.start_time)}–${t12(s.end_time)}</div>`).join("")||"<div>—</div>";
   const hd=(d)=>{ const h=HOURS[dow(d)]; return `${fmtD(d,{weekday:"long"})}<br><span style="font-weight:400">${fmtD(d,{month:"short",day:"numeric"})}${h?` · ${t12(h[0])}–${t12(h[1])}`:""}</span>`; };
   let h=`<div class="ph"><div><h1>Aide Shifts</h1><p>Week of ${fmtD(S.week,{month:"long",day:"numeric"})} – ${fmtD(days[days.length-1],{month:"long",day:"numeric",year:"numeric"})}</p></div><p>${esc(CFG.CLINIC_NAME||"")}</p></div>
     <table class="pw"><thead><tr>${days.map((d)=>`<th>${hd(d)}</th>`).join("")}</tr></thead><tbody><tr>${days.map((d)=>`<td>${cell(d)}</td>`).join("")}</tr></tbody></table>
@@ -762,7 +967,7 @@ function printWeek(){
   ppl.forEach((p)=>{ const per=days.map((d,i)=>{ const x=S.shifts.filter((s)=>s.aide_id===p.id&&s.shift_date===d).reduce((a,s)=>a+hrs(s),0); dayTot[i]+=x; return x; });
     h+=`<tr><td>${esc(p.name)}</td>${per.map((x)=>`<td class="num">${x?r1(x):""}</td>`).join("")}<td class="num tot">${r1(per.reduce((a,b)=>a+b,0))}</td></tr>`; });
   h+=`<tr class="tot"><td>Total</td>${dayTot.map((x)=>`<td class="num">${r1(x)}</td>`).join("")}<td class="num">${r1(dayTot.reduce((a,b)=>a+b,0))}</td></tr></tbody></table>
-    <p class="pf">Printed ${new Date().toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}${S.me?" by "+esc(S.me):""}. Open shifts are shown in orange.</p>`;
+    <p class="pf">Printed ${new Date().toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}${S.me?" by "+esc(S.me):""}. Open shifts are shown in orange. ✓ = confirmed.</p>`;
   $("#printArea").innerHTML=h;
   const d=$("#dlDlg"); if(d.open) d.close();
   const old=document.title; document.title=`Aide shifts week of ${S.week}`;
@@ -805,6 +1010,12 @@ const needMe=()=>{ if(!S.me){ openWho(); return true; } return false; };
 $("#main").addEventListener("change",(e)=>{
   const t=e.target;
   if(t.id==="lf"){ S.logFilter=t.value; render(); return; }
+  const avr=t.closest("[data-mid]");
+  if(avr){ if(needMe()){ render(); return; } const mid=avr.dataset.mid;
+    if(t.dataset.f==="avc"){ availComment(mid,t.value); return; }
+    const day=t.closest("[data-day]"), rg=t.closest("[data-i]");
+    if(day&&rg) availEdit(mid,+day.dataset.day,+rg.dataset.i,t.dataset.f,t.value);
+    return; }
   const card=t.closest("[data-sid]");
   if(card){ if(needMe()){ render(); return; } const id=card.dataset.sid;
     if(t.dataset.f==="aide") setAide(id,t.value||null);
@@ -828,9 +1039,15 @@ $("#main").addEventListener("click",(e)=>{
   else if(a==="copy") copyLastWeek();
   else if(a==="clear") clearWeek();
   else if(a==="download") openDownloads();
+  else if(a==="shconf"){ const s=S.shifts.find((x)=>x.id===b.closest("[data-sid]").dataset.sid); if(s) setConfirmed(s.id,!s.confirmed); }
+  else if(a==="avadd") availAdd(b.closest("[data-mid]").dataset.mid,+b.closest("[data-day]").dataset.day);
+  else if(a==="avdel") availDel(b.closest("[data-mid]").dataset.mid,+b.closest("[data-day]").dataset.day,+b.closest("[data-i]").dataset.i);
+  else if(a==="avcopy") availCopy(b.closest("[data-mid]").dataset.mid);
+  else if(a==="avlock") availLock(b.closest("[data-mid]").dataset.mid);
   else if(a==="deactivate"){ const p=person(b.closest("[data-pid]").dataset.pid); if(p&&confirm(`Remove ${p.name} from the team? Their past shifts stay on the schedule.`)) updateMember(p.id,{active:false},`Removed ${p.name} from the team`); }
   else if(a==="restore"){ const p=person(b.closest("[data-pid]").dataset.pid); if(p) updateMember(p.id,{active:true},`Added ${p.name} back to the team`); }
 });
+$("#main").addEventListener("keydown",(e)=>{ if(e.key==="Enter" && e.target.dataset && e.target.dataset.f==="avc"){ e.preventDefault(); e.target.blur(); } });
 $("#main").addEventListener("submit",(e)=>{
   if(e.target.id!=="addMember") return; e.preventDefault(); if(needMe()) return;
   addMember($("#mname").value,$("#mrole").value); $("#mname").value="";
